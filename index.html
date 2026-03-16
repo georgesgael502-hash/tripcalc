@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BabyDesk — Free Pregnancy & Parenting Tools | Due Date, Baby Budget, Name Generator</title>
+  <meta name="description" content="Free tools for moms and parents: due date calculator, pregnancy week tracker, baby budget planner, baby name generator, feeding schedule, growth percentile, maternity leave calculator and more. No signup."/>
+  <meta name="keywords" content="due date calculator, pregnancy week calculator, baby budget calculator, baby name generator, feeding schedule calculator, baby growth percentile, maternity leave calculator, pregnancy tracker, baby sleep schedule, how much does a baby cost"/>
+  <meta name="robots" content="index, follow"/>
+  <link rel="canonical" href="https://babydesk.vercel.app/"/>
+  <meta property="og:title" content="BabyDesk — Free Tools for Moms & Parents"/>
+  <meta property="og:description" content="10 free calculators for pregnancy and parenthood. Due date, baby budget, growth charts & more."/>
+  <meta property="og:type" content="website"/>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"BabyDesk","url":"https://babydesk.vercel.app","description":"Free pregnancy and parenting tools for American moms and families"}</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,600;0,700;1,300;1,600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --bg:#fdfbf8;--bg2:#f8f4f0;--bg3:#f3ede8;--card:#ffffff;
+      --ink:#2d2420;--ink2:#4a3f38;--border:#e8ddd5;
+      --rose:#c4748a;--rose2:#d4899e;--rose-light:#fdf0f3;--rose-dim:rgba(196,116,138,.1);
+      --lavender:#8b7ab8;--lav-light:#f3f0fb;--lav-dim:rgba(139,122,184,.1);
+      --gold:#c49a2a;--gold-light:#fdf8ec;--gold-dim:rgba(196,154,42,.1);
+      --sage:#6b8f71;--sage-light:#f0f5f1;--sage-dim:rgba(107,143,113,.1);
+      --muted:#9a8f88;--muted2:#d8cfc8;
+      --fd:'Fraunces',serif;--fb:'DM Sans',sans-serif;
+    }
+    html{scroll-behavior:smooth}
+    body{background:var(--bg);color:var(--ink);font-family:var(--fb);overflow-x:hidden;min-height:100vh}
+
+    /* Soft floral dots */
+    body::before{
+      content:'';position:fixed;inset:0;
+      background-image:
+        radial-gradient(circle at 15% 20%,rgba(196,116,138,.04) 0%,transparent 50%),
+        radial-gradient(circle at 85% 80%,rgba(139,122,184,.04) 0%,transparent 50%),
+        radial-gradient(circle at 50% 50%,rgba(196,154,42,.03) 0%,transparent 60%);
+      pointer-events:none;z-index:0;
+    }
+    body>*{position:relative;z-index:1}
+
+    /* NAV */
+    nav{display:flex;justify-content:space-between;align-items:center;padding:1.1rem 3rem;border-bottom:1px solid var(--border);background:rgba(253,251,248,.97);backdrop-filter:blur(12px);position:sticky;top:0;z-index:100}
+    .logo{display:flex;align-items:center;gap:.5rem;font-family:var(--fd);font-size:1.5rem;font-weight:600;color:var(--ink);letter-spacing:-.01em}
+    .logo-icon{width:34px;height:34px;background:var(--rose-light);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1rem;border:1.5px solid var(--rose)}
+    .nav-chip{background:var(--rose-light);color:var(--rose);font-size:.68rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:.28rem .8rem;border-radius:100px;border:1px solid #e8b0c0}
+
+    /* HERO */
+    .hero{max-width:1100px;margin:0 auto;padding:5rem 3rem 4rem;display:grid;grid-template-columns:1.1fr 1fr;gap:5rem;align-items:center;border-bottom:1px solid var(--border)}
+    .h-kicker{display:inline-flex;align-items:center;gap:.5rem;font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--rose);margin-bottom:1.4rem;background:var(--rose-light);padding:.3rem .9rem;border-radius:100px;border:1px solid #e8b0c0}
+    h1{font-family:var(--fd);font-size:clamp(3rem,5.5vw,5rem);font-weight:600;line-height:1.0;letter-spacing:-.02em;color:var(--ink);margin-bottom:1.2rem}
+    h1 em{font-style:italic;color:var(--rose)}
+    .h-sub{font-size:.97rem;color:var(--muted);line-height:1.75;max-width:400px;margin-bottom:2.5rem}
+    .h-cta{display:inline-flex;align-items:center;gap:.5rem;background:var(--rose);color:#fff;font-size:.88rem;font-weight:600;padding:.85rem 1.6rem;border-radius:100px;border:none;cursor:pointer;transition:background .15s,transform .1s;letter-spacing:-.01em}
+    .h-cta:hover{background:var(--rose2);transform:translateY(-1px)}
+    .h-trust{display:flex;gap:1.5rem;margin-top:2rem;flex-wrap:wrap}
+    .ht{font-size:.75rem;color:var(--muted);display:flex;align-items:center;gap:.3rem}
+
+    /* Hero visual — floating cards */
+    .hero-art{position:relative;height:320px}
+    .art-card{position:absolute;background:var(--card);border:1px solid var(--border);border-radius:20px;padding:1.1rem 1.3rem;box-shadow:0 6px 24px rgba(0,0,0,.07);animation:softFloat 5s ease-in-out infinite}
+    .art-card:nth-child(1){top:0;right:1rem;width:200px;animation-delay:0s}
+    .art-card:nth-child(2){top:100px;left:0;width:185px;animation-delay:-2s}
+    .art-card:nth-child(3){bottom:0;right:2rem;width:190px;animation-delay:-4s}
+    @keyframes softFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+    .ac-label{font-size:.62rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:.3rem}
+    .ac-val{font-family:var(--fd);font-size:1.15rem;font-weight:600;color:var(--ink)}
+    .ac-sub{font-size:.72rem;color:var(--muted);margin-top:.15rem}
+    .ac-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:.3rem}
+
+    /* TOOLS */
+    .tools-wrap{background:var(--bg2);padding:4rem 3rem 5rem;border-top:1px solid var(--border)}
+    .tw-inner{max-width:1100px;margin:0 auto}
+    .tw-head{text-align:center;margin-bottom:3rem}
+    .tw-eyebrow{font-size:.7rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--rose);margin-bottom:.6rem}
+    .tw-title{font-family:var(--fd);font-size:2.4rem;font-weight:600;letter-spacing:-.03em;color:var(--ink);line-height:1.05}
+    .tw-title em{font-style:italic;color:var(--lavender)}
+
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1rem}
+
+    .tcard{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:1.8rem;cursor:pointer;transition:transform .15s,box-shadow .15s,border-color .15s;position:relative;overflow:hidden;text-align:left;width:100%;font-family:var(--fb);color:var(--ink)}
+    .tcard:hover{transform:translateY(-3px);box-shadow:0 10px 32px rgba(0,0,0,.08);border-color:var(--muted2)}
+    .tcard::after{content:'→';position:absolute;right:1.5rem;top:50%;transform:translateY(-50%);font-size:.9rem;color:var(--muted2);transition:all .15s;opacity:0}
+    .tcard:hover::after{opacity:1;right:1.2rem}
+
+    /* Color accent strip */
+    .tcard::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;border-radius:20px 20px 0 0;transition:opacity .15s;opacity:.6}
+    .tcard:hover::before{opacity:1}
+    .tc-rose::before{background:var(--rose)}.tc-lav::before{background:var(--lavender)}.tc-gold::before{background:var(--gold)}.tc-sage::before{background:var(--sage)}
+
+    .tc-num{font-size:.62rem;font-weight:600;color:var(--muted2);letter-spacing:.12em;text-transform:uppercase;margin-bottom:1.1rem}
+    .tc-icon{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:1rem}
+    .ic-rose{background:var(--rose-light)}.ic-lav{background:var(--lav-light)}.ic-gold{background:var(--gold-light)}.ic-sage{background:var(--sage-light)}
+    .tc-name{font-family:var(--fd);font-size:1.05rem;font-weight:600;letter-spacing:-.02em;color:var(--ink);margin-bottom:.35rem;line-height:1.2}
+    .tc-desc{font-size:.8rem;color:var(--muted);line-height:1.55}
+    .tc-badge{display:inline-block;margin-top:1rem;font-size:.61rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:.2rem .6rem;border-radius:100px}
+    .bd-rose{background:var(--rose-light);color:var(--rose)}.bd-lav{background:var(--lav-light);color:var(--lavender)}.bd-gold{background:var(--gold-light);color:var(--gold)}.bd-sage{background:var(--sage-light);color:var(--sage)}
+
+    /* PANEL */
+    .pw{position:fixed;inset:0;z-index:200;display:flex;align-items:flex-end;justify-content:center;pointer-events:none;opacity:0;transition:opacity .2s}
+    .pw.open{pointer-events:all;opacity:1}
+    .pbg{position:absolute;inset:0;background:rgba(45,36,32,.6);backdrop-filter:blur(8px)}
+    .panel{position:relative;background:var(--card);border:1px solid var(--border);border-bottom:none;border-radius:24px 24px 0 0;width:100%;max-width:640px;max-height:92vh;overflow-y:auto;transform:translateY(50px);transition:transform .3s cubic-bezier(.16,1,.3,1);box-shadow:0 -8px 40px rgba(0,0,0,.1)}
+    .pw.open .panel{transform:translateY(0)}
+    .p-top{height:3px;background:linear-gradient(90deg,var(--rose),var(--lavender),var(--gold));border-radius:24px 24px 0 0}
+    .p-handle{width:36px;height:4px;background:var(--border);border-radius:2px;margin:1rem auto 0}
+    .phead{display:flex;justify-content:space-between;align-items:center;padding:1.2rem 2rem;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--card);z-index:2}
+    .ptitle{font-family:var(--fd);font-size:1.1rem;font-weight:600;letter-spacing:-.02em;color:var(--ink);font-style:italic}
+    .px{width:32px;height:32px;border-radius:50%;background:var(--bg2);color:var(--ink);border:1px solid var(--border);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.85rem;transition:background .12s;font-family:var(--fb)}
+    .px:hover{background:var(--border)}
+    .pbody{padding:2rem}
+
+    /* FORM */
+    .field{margin-bottom:1.1rem}
+    label{display:block;font-size:.67rem;font-weight:600;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin-bottom:.42rem}
+    input,select{width:100%;background:var(--bg);border:1.5px solid var(--border);border-radius:10px;color:var(--ink);font-family:var(--fb);font-size:.93rem;padding:.7rem 1rem;outline:none;transition:border-color .15s,box-shadow .15s;-webkit-appearance:none}
+    input:focus,select:focus{border-color:var(--rose);box-shadow:0 0 0 3px var(--rose-dim)}
+    option{background:var(--card)}
+    .row2{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+    .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.7rem}
+    .btn{width:100%;padding:.85rem;margin-top:.5rem;background:var(--rose);color:#fff;border:none;border-radius:10px;font-family:var(--fb);font-size:.93rem;font-weight:600;cursor:pointer;transition:background .15s,transform .1s;letter-spacing:-.01em}
+    .btn:hover{background:var(--rose2);transform:translateY(-1px)}
+    .btn-lav{background:var(--lavender)}.btn-lav:hover{background:#9e8dc8}
+    .btn-gold{background:var(--gold);color:var(--ink)}.btn-gold:hover{background:#d4aa32}
+    .btn-sage{background:var(--sage)}.btn-sage:hover{background:#7a9e80}
+
+    /* Result */
+    .rbox{margin-top:1.4rem;border:1px solid var(--border);border-radius:16px;overflow:hidden}
+    .rbox-top{padding:1.4rem;background:var(--card)}
+    .r-ico{font-size:2rem;margin-bottom:.5rem;display:block;animation:pop .4s ease}
+    @keyframes pop{from{transform:scale(0)}60%{transform:scale(1.2)}100%{transform:scale(1)}}
+    .r-lbl{font-size:.62rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:.25rem}
+    .r-val{font-family:var(--fd);font-size:2rem;font-weight:700;letter-spacing:-.03em;color:var(--ink);line-height:1}
+    .r-det{font-size:.83rem;color:var(--muted);margin-top:.5rem;line-height:1.65}
+    .rbox-tip{padding:.9rem 1.4rem;border-top:1px solid var(--border);font-size:.78rem;color:var(--ink2);line-height:1.5}
+
+    /* Week timeline */
+    .week-bar{margin:1rem 0}
+    .wb-track{height:10px;background:var(--bg2);border-radius:100px;overflow:hidden}
+    .wb-fill{height:100%;background:linear-gradient(90deg,var(--rose),var(--lavender));border-radius:100px;transition:width .6s ease}
+    .wb-labels{display:flex;justify-content:space-between;font-size:.65rem;color:var(--muted);margin-top:.3rem}
+
+    /* Milestone list */
+    .milestones{display:flex;flex-direction:column;gap:.4rem;margin-top:.8rem}
+    .ms-item{display:flex;align-items:flex-start;gap:.6rem;padding:.5rem .7rem;border-radius:8px;font-size:.82rem}
+    .ms-past{background:var(--sage-light);color:var(--sage)}.ms-now{background:var(--rose-light);color:var(--rose);font-weight:600}.ms-future{background:var(--bg2);color:var(--muted)}
+    .ms-week{font-family:var(--fd);font-weight:700;min-width:50px;font-size:.85rem}
+
+    /* Budget bars */
+    .bcat{margin-bottom:.8rem}
+    .bcat-top{display:flex;justify-content:space-between;margin-bottom:.3rem;font-size:.82rem}
+    .bcat-label{font-weight:500;color:var(--ink)}
+    .bcat-val{font-weight:600;color:var(--rose)}
+    .bcat-bar{height:6px;background:var(--bg2);border-radius:100px;overflow:hidden}
+    .bcat-fill{height:100%;border-radius:100px;transition:width .6s ease}
+
+    /* Name cards */
+    .name-grid{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:.8rem}
+    .name-card{background:var(--bg2);border:1.5px solid var(--border);border-radius:10px;padding:.8rem 1rem;text-align:center;transition:border-color .15s,background .15s;cursor:default}
+    .name-card:hover{border-color:var(--rose);background:var(--rose-light)}
+    .nc-name{font-family:var(--fd);font-size:1.1rem;font-weight:600;color:var(--ink);margin-bottom:.2rem}
+    .nc-meaning{font-size:.72rem;color:var(--muted);line-height:1.4}
+
+    /* Feed schedule */
+    .feed-grid{display:grid;gap:.4rem;margin-top:.8rem}
+    .feed-row{display:flex;align-items:center;gap:.8rem;padding:.5rem .8rem;background:var(--bg);border:1px solid var(--border);border-radius:8px;font-size:.82rem}
+    .feed-time{font-family:var(--fd);font-weight:600;color:var(--lavender);min-width:60px}
+    .feed-label{color:var(--ink);flex:1}
+    .feed-icon{font-size:1rem}
+
+    /* Growth gauge */
+    .growth-gauge{text-align:center;padding:1rem 0}
+    .gg-num{font-family:var(--fd);font-size:3.5rem;font-weight:700;color:var(--rose);line-height:1}
+    .gg-label{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-top:.3rem}
+    .gg-bar{height:12px;background:linear-gradient(90deg,var(--sage) 0%,var(--gold) 50%,var(--rose) 100%);border-radius:100px;margin:1rem 0;position:relative}
+    .gg-ptr{position:absolute;top:-4px;width:6px;height:20px;background:var(--ink);border-radius:3px;transform:translateX(-50%);transition:left .6s ease}
+
+    /* Footer */
+    footer{border-top:1px solid var(--border);padding:2.5rem 3rem;background:var(--bg);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+    .flogo{display:flex;align-items:center;gap:.5rem;font-family:var(--fd);font-size:1.1rem;font-weight:600;color:var(--ink)}
+    .ficon{width:28px;height:28px;background:var(--rose-light);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.85rem;border:1.5px solid var(--rose)}
+    .ftxt{font-size:.75rem;color:var(--muted)}
+
+    /* Anims */
+    @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+    .tcard{animation:fadeUp .4s ease both}
+    .tcard:nth-child(1){animation-delay:.04s}.tcard:nth-child(2){animation-delay:.08s}.tcard:nth-child(3){animation-delay:.12s}
+    .tcard:nth-child(4){animation-delay:.16s}.tcard:nth-child(5){animation-delay:.20s}.tcard:nth-child(6){animation-delay:.24s}
+    .tcard:nth-child(7){animation-delay:.28s}.tcard:nth-child(8){animation-delay:.32s}.tcard:nth-child(9){animation-delay:.36s}
+    .tcard:nth-child(10){animation-delay:.40s}
+
+    @media(max-width:768px){
+      nav,footer{padding:1rem 1.5rem}.hero{grid-template-columns:1fr;padding:3rem 1.5rem 2rem;gap:2rem}
+      .hero-art{height:200px}.tools-wrap{padding:3rem 1.5rem 4rem}.row2,.row3{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="logo"><div class="logo-icon">👶</div>BabyDesk</div>
+  <div class="nav-chip">Free · No Signup</div>
+</nav>
+
+<section class="hero">
+  <div>
+    <div class="h-kicker">✨ For moms & parents</div>
+    <h1>Every tool<br/>your <em>journey</em><br/>deserves.</h1>
+    <p class="h-sub">10 free calculators for pregnancy and parenthood. Due dates, baby budgets, feeding schedules, growth charts and more — made with love.</p>
+    <button class="h-cta" onclick="document.querySelector('.tools-wrap').scrollIntoView({behavior:'smooth'})">Explore Tools →</button>
+    <div class="h-trust">
+      <div class="ht">🌸 No ads</div>
+      <div class="ht">🌸 No signup</div>
+      <div class="ht">🌸 Made with care</div>
+    </div>
+  </div>
+  <div class="hero-art">
+    <div class="art-card"><div class="ac-label">Due Date</div><div class="ac-val">September 14, 2025</div><div class="ac-sub">28 weeks, 3 days</div></div>
+    <div class="art-card"><div class="ac-label">Baby Budget</div><div class="ac-val">$12,400/year</div><div class="ac-sub"><span class="ac-dot" style="background:var(--rose)"></span>Year one estimate</div></div>
+    <div class="art-card"><div class="ac-label">Growth</div><div class="ac-val">75th Percentile</div><div class="ac-sub">Height for age — healthy</div></div>
+  </div>
+</section>
+
+<section class="tools-wrap">
+  <div class="tw-inner">
+    <div class="tw-head">
+      <div class="tw-eyebrow">All 10 tools · Free forever</div>
+      <div class="tw-title">Your <em>complete</em> toolkit,<br/>every step of the way.</div>
+    </div>
+    <div class="grid">
+
+      <button class="tcard tc-rose" onclick="O('duedate')">
+        <div class="tc-num">01</div><div class="tc-icon ic-rose">🗓️</div>
+        <div class="tc-name">Due Date Calculator</div>
+        <div class="tc-desc">Calculate your due date from LMP or conception date. Week-by-week timeline included.</div>
+        <span class="tc-badge bd-rose">⭐ Most Used</span>
+      </button>
+
+      <button class="tcard tc-lav" onclick="O('week')">
+        <div class="tc-num">02</div><div class="tc-icon ic-lav">🤰</div>
+        <div class="tc-name">Pregnancy Week Tracker</div>
+        <div class="tc-desc">What's happening this week? Baby size, development milestones, and what to expect.</div>
+        <span class="tc-badge bd-lav">Pregnancy</span>
+      </button>
+
+      <button class="tcard tc-gold" onclick="O('budget')">
+        <div class="tc-num">03</div><div class="tc-icon ic-gold">💰</div>
+        <div class="tc-name">Baby Budget Calculator</div>
+        <div class="tc-desc">Total cost of having a baby — year one, year two, and ongoing. Don't be caught off guard.</div>
+        <span class="tc-badge bd-gold">Finance</span>
+      </button>
+
+      <button class="tcard tc-rose" onclick="O('names')">
+        <div class="tc-num">04</div><div class="tc-icon ic-rose">✨</div>
+        <div class="tc-name">Baby Name Generator</div>
+        <div class="tc-desc">Find beautiful names by style, origin, and letter. Meaning and popularity included.</div>
+        <span class="tc-badge bd-rose">Names</span>
+      </button>
+
+      <button class="tcard tc-lav" onclick="O('feed')">
+        <div class="tc-num">05</div><div class="tc-icon ic-lav">🍼</div>
+        <div class="tc-name">Feeding Schedule Builder</div>
+        <div class="tc-desc">Recommended feeding times and amounts by age. Breast, bottle, and solid food stages.</div>
+        <span class="tc-badge bd-lav">Newborn</span>
+      </button>
+
+      <button class="tcard tc-sage" onclick="O('growth')">
+        <div class="tc-num">06</div><div class="tc-icon ic-sage">📏</div>
+        <div class="tc-name">Baby Growth Percentile</div>
+        <div class="tc-desc">Where is your baby on the WHO growth chart? Height, weight, and head circumference.</div>
+        <span class="tc-badge bd-sage">Health</span>
+      </button>
+
+      <button class="tcard tc-gold" onclick="O('maternity')">
+        <div class="tc-num">07</div><div class="tc-icon ic-gold">💼</div>
+        <div class="tc-name">Maternity Leave Calculator</div>
+        <div class="tc-desc">Paid vs. unpaid weeks, income gap, and savings needed to bridge your leave comfortably.</div>
+        <span class="tc-badge bd-gold">Finance</span>
+      </button>
+
+      <button class="tcard tc-rose" onclick="O('sleep')">
+        <div class="tc-num">08</div><div class="tc-icon ic-rose">😴</div>
+        <div class="tc-name">Baby Sleep Schedule</div>
+        <div class="tc-desc">Recommended nap times and total sleep by age from newborn to toddler. Sample schedules.</div>
+        <span class="tc-badge bd-rose">Sleep</span>
+      </button>
+
+      <button class="tcard tc-lav" onclick="O('kicks')">
+        <div class="tc-num">09</div><div class="tc-icon ic-lav">🫀</div>
+        <div class="tc-name">Kick Count Timer</div>
+        <div class="tc-desc">Track your baby's kicks and movements. Get a count and know when to call your doctor.</div>
+        <span class="tc-badge bd-lav">Safety</span>
+      </button>
+
+      <button class="tcard tc-sage" onclick="O('diaper')">
+        <div class="tc-num">10</div><div class="tc-icon ic-sage">🧷</div>
+        <div class="tc-name">Diaper & Formula Cost</div>
+        <div class="tc-desc">Monthly and annual cost of diapers and formula by brand tier. Budget accordingly.</div>
+        <span class="tc-badge bd-sage">Budget</span>
+      </button>
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="flogo"><div class="ficon">👶</div>BabyDesk</div>
+  <div class="ftxt">Free for moms & parents · Made with love · No data collected · Always consult your OB/GYN for medical advice 💕</div>
+</footer>
+
+<!-- PANEL -->
+<div class="pw" id="PW">
+  <div class="pbg" onclick="C()"></div>
+  <div class="panel">
+    <div class="p-top"></div>
+    <div class="p-handle"></div>
+    <div class="phead"><div class="ptitle" id="PT"></div><button class="px" onclick="C()">✕</button></div>
+    <div class="pbody" id="PB"></div>
+  </div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const fmt=n=>Math.round(n).toLocaleString();
+const fmtD=n=>'$'+fmt(n);
+
+function RB(ico,val,det,lbl,tip,color){
+  color=color||'var(--rose)';
+  return`<div class="rbox"><div class="rbox-top"><span class="r-ico">${ico}</span><div class="r-lbl">${lbl}</div><div class="r-val" style="color:${color}">${val}</div><div class="r-det">${det}</div></div><div class="rbox-tip">💕 ${tip}</div></div>`;
+}
+
+function O(k){$('PT').textContent=TOOLS[k].t;$('PB').innerHTML=TOOLS[k].h();$('PW').classList.add('open');if(TOOLS[k].init)TOOLS[k].init();}
+function C(){$('PW').classList.remove('open');}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')C();});
+
+const TOOLS={
+
+  // 1. DUE DATE
+  duedate:{t:'Due Date Calculator',h:()=>`
+    <div class="field"><label>How would you like to calculate?</label>
+      <select id="ddMethod" onchange="toggleDDFields()">
+        <option value="lmp">Last Menstrual Period (LMP)</option>
+        <option value="conception">Conception / Ovulation Date</option>
+        <option value="ivf">IVF Transfer Date</option>
+        <option value="weeks">I know my current week</option>
+      </select>
+    </div>
+    <div id="DD_FIELDS"></div>
+    <button class="btn" onclick="cDueDate()">Calculate My Due Date</button><div id="R"></div>`,
+    init:()=>setTimeout(toggleDDFields,50)},
+
+  // 2. PREGNANCY WEEK
+  week:{t:'Pregnancy Week Tracker',h:()=>`
+    <div class="field"><label>Your due date</label><input type="date" id="wkDue"/></div>
+    <button class="btn btn-lav" onclick="cWeek()">Track My Pregnancy</button><div id="R"></div>`},
+
+  // 3. BABY BUDGET
+  budget:{t:'Baby Budget Calculator',h:()=>`
+    <div class="row2">
+      <div class="field"><label>Your location</label>
+        <select id="bloc"><option value=".85">Rural / small town</option><option value="1" selected>Suburban</option><option value="1.3">Major city</option><option value="1.6">NYC / SF / LA</option></select>
+      </div>
+      <div class="field"><label>Childcare plan</label>
+        <select id="bcc"><option value="daycare">Daycare / nursery</option><option value="nanny">Full-time nanny</option><option value="family">Family / stay-at-home</option></select>
+      </div>
+    </div>
+    <div class="field"><label>Feeding plan</label>
+      <select id="bfeed"><option value="breast">Breastfeeding (first 6mo)</option><option value="formula" selected>Formula</option><option value="mixed">Mixed feeding</option></select>
+    </div>
+    <div class="field"><label>Budget style</label>
+      <select id="bstyle"><option value=".75">Budget-conscious</option><option value="1" selected>Mid-range</option><option value="1.5">Premium / no compromises</option></select>
+    </div>
+    <button class="btn btn-gold" onclick="cBudget()">Calculate Baby Costs</button><div id="R"></div>`},
+
+  // 4. NAMES
+  names:{t:'Baby Name Generator',h:()=>`
+    <div class="row2">
+      <div class="field"><label>Baby's gender</label>
+        <select id="ngender"><option value="girl">Girl</option><option value="boy">Boy</option><option value="neutral">Gender neutral</option></select>
+      </div>
+      <div class="field"><label>Name style</label>
+        <select id="nstyle">
+          <option value="classic">Classic & timeless</option>
+          <option value="modern">Modern & trendy</option>
+          <option value="nature">Nature-inspired</option>
+          <option value="short">Short & sweet (3–4 letters)</option>
+          <option value="unique">Unique & rare</option>
+        </select>
+      </div>
+    </div>
+    <div class="field"><label>Starting letter (optional)</label>
+      <select id="nletter">
+        <option value="">Any letter</option>
+        ${[...'ABCDEFGHIJKLMNOPRSTV'].map(l=>`<option value="${l}">${l}</option>`).join('')}
+      </select>
+    </div>
+    <button class="btn" onclick="cNames()">Generate Names ✨</button><div id="R"></div>`},
+
+  // 5. FEEDING SCHEDULE
+  feed:{t:'Feeding Schedule Builder',h:()=>`
+    <div class="row2">
+      <div class="field"><label>Baby's age</label>
+        <select id="fage">
+          <option value="newborn">Newborn (0–4 weeks)</option>
+          <option value="1mo">1–3 months</option>
+          <option value="3mo">3–6 months</option>
+          <option value="6mo">6–9 months</option>
+          <option value="9mo">9–12 months</option>
+          <option value="12mo">12–18 months</option>
+        </select>
+      </div>
+      <div class="field"><label>Feeding type</label>
+        <select id="ftype"><option value="breast">Breastfeeding</option><option value="bottle" selected>Bottle / formula</option><option value="mixed">Mixed + solids</option></select>
+      </div>
+    </div>
+    <div class="field"><label>Wake time (first feed)</label><input type="time" id="fwake" value="07:00"/></div>
+    <button class="btn btn-lav" onclick="cFeed()">Build My Schedule</button><div id="R"></div>`},
+
+  // 6. GROWTH PERCENTILE
+  growth:{t:'Baby Growth Percentile',h:()=>`
+    <div class="row2">
+      <div class="field"><label>Baby's sex</label><select id="gsex"><option value="girl">Girl</option><option value="boy" selected>Boy</option></select></div>
+      <div class="field"><label>Age</label>
+        <select id="gage">
+          ${[0,1,2,3,4,5,6,9,12,15,18,24].map(m=>`<option value="${m}" ${m===6?'selected':''}>${m===0?'Newborn (birth)':m<12?m+' months':m/12+' year'+(m>12?'s':'')}</option>`).join('')}
+        </select>
+      </div>
+    </div>
+    <div class="row2">
+      <div class="field"><label>Weight (lbs)</label><input type="number" id="gwt" placeholder="16" step=".1"/></div>
+      <div class="field"><label>Height (inches)</label><input type="number" id="ght" placeholder="26" step=".25"/></div>
+    </div>
+    <button class="btn btn-sage" onclick="cGrowth()">Check Percentile</button><div id="R"></div>`},
+
+  // 7. MATERNITY LEAVE
+  maternity:{t:'Maternity Leave Calculator',h:()=>`
+    <div class="row2">
+      <div class="field"><label>Annual salary $</label><input type="number" id="msal" placeholder="65000"/></div>
+      <div class="field"><label>Total leave weeks</label><input type="number" id="mweeks" value="12" placeholder="12"/></div>
+    </div>
+    <div class="row2">
+      <div class="field"><label>Paid weeks (from employer)</label><input type="number" id="mpaid" value="6" placeholder="6"/></div>
+      <div class="field"><label>State PFL weeks (if any)</label><input type="number" id="mpfl" value="0" placeholder="0"/></div>
+    </div>
+    <div class="field"><label>State PFL pays</label>
+      <select id="mpflpct"><option value="0">No state PFL</option><option value=".60">60% of wages (CA, NJ, NY…)</option><option value=".67">67% of wages</option><option value=".90">90% of wages (WA)</option></select>
+    </div>
+    <button class="btn btn-gold" onclick="cMaternity()">Calculate My Leave</button><div id="R"></div>`},
+
+  // 8. SLEEP SCHEDULE
+  sleep:{t:'Baby Sleep Schedule',h:()=>`
+    <div class="row2">
+      <div class="field"><label>Baby's age</label>
+        <select id="slage">
+          <option value="newborn">Newborn (0–6 weeks)</option>
+          <option value="2mo">2–3 months</option>
+          <option value="4mo">4–5 months</option>
+          <option value="6mo">6–8 months</option>
+          <option value="9mo">9–11 months</option>
+          <option value="12mo">12–17 months</option>
+          <option value="18mo">18 months – 2 years</option>
+          <option value="3yr">3–5 years</option>
+        </select>
+      </div>
+      <div class="field"><label>Wake time</label><input type="time" id="slwake" value="07:00"/></div>
+    </div>
+    <button class="btn" onclick="cSleep()">Build Sleep Schedule</button><div id="R"></div>`},
+
+  // 9. KICK COUNTER
+  kicks:{t:'Kick Count Timer',h:()=>`
+    <div style="text-align:center;padding:1rem 0">
+      <div style="font-family:var(--fd);font-size:5rem;font-weight:700;color:var(--rose);line-height:1" id="KICK_COUNT">0</div>
+      <div style="font-size:.8rem;color:var(--muted);margin:.4rem 0 1.5rem">kicks counted</div>
+      <div style="font-size:.78rem;color:var(--muted);margin-bottom:.5rem" id="KICK_TIME">Timer not started</div>
+      <button class="btn" style="max-width:260px;font-size:1.1rem;padding:1.1rem" onclick="countKick()">👶 Tap to Count a Kick</button>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:.8rem;max-width:260px;margin-left:auto;margin-right:auto">
+        <button class="btn" style="background:var(--bg2);color:var(--ink);border:1.5px solid var(--border);font-size:.82rem;padding:.6rem" onclick="resetKicks()">Reset</button>
+        <button class="btn" style="background:var(--sage);font-size:.82rem;padding:.6rem" onclick="saveKicks()">Save Session</button>
+      </div>
+    </div>
+    <div id="KICK_TIP" style="margin-top:1rem;font-size:.8rem;color:var(--muted);background:var(--rose-light);border-radius:10px;padding:.8rem 1rem;line-height:1.5">💕 Count 10 kicks. If it takes more than 2 hours to feel 10 movements, contact your healthcare provider.</div>
+    <div id="R"></div>`},
+
+  // 10. DIAPER COST
+  diaper:{t:'Diaper & Formula Cost Calculator',h:()=>`
+    <div class="row2">
+      <div class="field"><label>Baby's age</label>
+        <select id="dage"><option value="newborn">Newborn (size N/1)</option><option value="3mo">3–6 months (size 2)</option><option value="6mo" selected>6–12 months (size 3)</option><option value="12mo">1–2 years (size 4)</option><option value="2yr">2+ years (size 5–6)</option></select>
+      </div>
+      <div class="field"><label>Diaper brand tier</label>
+        <select id="dbrand"><option value="budget">Budget (Kirkland, Up&Up)</option><option value="mid" selected>Mid-range (Pampers, Huggies)</option><option value="premium">Premium (Honest, Dyper)</option></select>
+      </div>
+    </div>
+    <div class="field"><label>Feeding type</label>
+      <select id="dfeed"><option value="breast">Breastfeeding (no formula cost)</option><option value="formula" selected>Formula fed</option><option value="mixed">Mixed (half formula)</option></select>
+    </div>
+    <div class="field"><label>Formula brand tier</label>
+      <select id="dfbrand"><option value="store">Store brand (Up&Up, Kirkland)</option><option value="mid" selected>Standard (Similac, Enfamil)</option><option value="premium">Premium / organic (HiPP, Bobbie)</option></select>
+    </div>
+    <button class="btn btn-sage" onclick="cDiaper()">Calculate Monthly Cost</button><div id="R"></div>`},
+};
+
+// ── Helpers ──
+function toggleDDFields(){
+  const m=$('ddMethod')&&$('ddMethod').value;
+  const f=$('DD_FIELDS');if(!f)return;
+  if(m==='lmp')f.innerHTML=`<div class="field"><label>First day of last period</label><input type="date" id="ddDate"/></div>`;
+  else if(m==='conception')f.innerHTML=`<div class="field"><label>Estimated conception date</label><input type="date" id="ddDate"/></div>`;
+  else if(m==='ivf')f.innerHTML=`<div class="row2"><div class="field"><label>Transfer date</label><input type="date" id="ddDate"/></div><div class="field"><label>Embryo age (days)</label><select id="ddEmbryo"><option value="3">Day 3</option><option value="5" selected>Day 5 (blastocyst)</option></select></div></div>`;
+  else f.innerHTML=`<div class="row2"><div class="field"><label>Current week</label><input type="number" id="ddWeek" placeholder="20" min="1" max="42"/></div><div class="field"><label>Current day</label><input type="number" id="ddDay" placeholder="3" min="0" max="6"/></div></div>`;
+}
+
+// ── CALCULATORS ──
+
+function cDueDate(){
+  const m=$('ddMethod').value;
+  let dueDate;
+  const toDate=s=>new Date(s+'T12:00:00');
+  if(m==='lmp'){const lmp=toDate($('ddDate').value);if(isNaN(lmp))return;dueDate=new Date(lmp.getTime()+280*864e5);}
+  else if(m==='conception'){const c=toDate($('ddDate').value);if(isNaN(c))return;dueDate=new Date(c.getTime()+266*864e5);}
+  else if(m==='ivf'){const t=toDate($('ddDate').value);const age=+$('ddEmbryo').value||5;if(isNaN(t))return;dueDate=new Date(t.getTime()+(280-age-14)*864e5);}
+  else{const wk=+$('ddWeek').value||20,day=+$('ddDay').value||0;const today=new Date();const daysLeft=(40-wk)*7-day;dueDate=new Date(today.getTime()+daysLeft*864e5);}
+  const today=new Date(),daysLeft=Math.round((dueDate-today)/864e5);
+  const weeksLeft=Math.floor(daysLeft/7),daysRem=daysLeft%7;
+  const currentWeek=Math.floor((280-daysLeft)/7);
+  const trim=currentWeek<=13?'1st':currentWeek<=26?'2nd':'3rd';
+  const pct=Math.min(100,Math.round(currentWeek/40*100));
+  const dueFmt=dueDate.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+  $('R').innerHTML=`<div class="rbox"><div class="rbox-top">
+    <span class="r-ico">🗓️</span>
+    <div class="r-lbl">Your Due Date</div>
+    <div class="r-val" style="color:var(--rose)">${dueFmt}</div>
+    <div class="r-det">${daysLeft>0?`${weeksLeft}w ${daysRem}d to go · Week ${currentWeek} · ${trim} trimester`:'Your due date has passed — congratulations! 🎉'}</div>
+    <div class="week-bar">
+      <div class="wb-track"><div class="wb-fill" style="width:${pct}%"></div></div>
+      <div class="wb-labels"><span>Week 0</span><span>Week ${currentWeek} (${pct}%)</span><span>Week 40</span></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:.5rem;margin-top:.8rem;text-align:center">
+      ${[['Zodiac',currentWeek<9?'♑ Capricorn':currentWeek<22?'♓ Pisces':currentWeek<35?'♋ Cancer':'♎ Libra'],['Season',['❄️ Winter','🌸 Spring','☀️ Summer','🍂 Fall'][Math.floor((dueDate.getMonth()/12)*4)%4]],['Due in',daysLeft>0?weeksLeft+' weeks':'Born!']].map(([l,v])=>`<div style="background:var(--rose-light);padding:.6rem;border-radius:8px"><div style="font-size:.6rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em">${l}</div><div style="font-family:var(--fd);font-size:1rem;font-weight:600;color:var(--rose);margin-top:.1rem">${v}</div></div>`).join('')}
+    </div>
+  </div><div class="rbox-tip">Dates are estimates. Due dates are a 2-week window — only 5% of babies arrive on their exact due date. Trust your body and your doctor.</div></div>`;
+}
+
+function cWeek(){
+  const due=new Date($('wkDue').value+'T12:00:00');if(isNaN(due))return;
+  const today=new Date(),daysLeft=Math.round((due-today)/864e5);
+  const wk=Math.max(1,Math.min(42,Math.round((280-daysLeft)/7)));
+  const data={
+    1:{size:'Poppy seed',dev:'Fertilization happening. Cells dividing rapidly.',exp:'You may not know yet — implantation is this week.'},
+    4:{size:'Poppy seed',dev:'Embryo implanting. Heart cells forming.',exp:'HCG levels rising. A positive test is possible.'},
+    6:{size:'Sweet pea',dev:'Heartbeat detectable (120–160 bpm). Brain forming.',exp:'Morning sickness may begin. Fatigue is very common.'},
+    8:{size:'Raspberry',dev:'All major organs forming. Tiny fingers and toes.',exp:'First prenatal appointment typically this week.'},
+    10:{size:'Strawberry',dev:'Now called a fetus. Vital organs functional.',exp:'First trimester screening available.'},
+    12:{size:'Lime',dev:'Reflexes forming. Can open and close fingers.',exp:'Nausea often eases after week 12. Risk of miscarriage drops.'},
+    16:{size:'Avocado',dev:'Can hear your voice. Hair growing.',exp:'Possibly feel first flutters (quickening).'},
+    20:{size:'Banana',dev:'Halfway! Movement felt regularly.',exp:'Anatomy ultrasound this week — gender reveal!'},
+    24:{size:'Ear of corn',dev:'Lungs developing. Baby responds to touch.',exp:'Glucose tolerance test around week 24–28.'},
+    28:{size:'Eggplant',dev:'Eyes open. Brain growing rapidly. Third trimester!',exp:'Kick counts become important. Braxton Hicks may start.'},
+    32:{size:'Squash',dev:'Bones hardening. Gaining ~0.5 lb/week.',exp:'Group B Strep test around 35–37 weeks.'},
+    36:{size:'Honeydew melon',dev:'Considered early term at 37 weeks. Lungs nearly ready.',exp:'Weekly appointments begin. Baby may drop (engagement).'},
+    38:{size:'Leek',dev:'Full term at 39 weeks. Ready to meet you!',exp:'Pack your hospital bag. Watch for signs of labor.'},
+    40:{size:'Small pumpkin',dev:'Fully developed and ready.',exp:'Your due date! Baby comes on their own schedule. 💕'},
+  };
+  const closest=Object.keys(data).reduce((a,b)=>Math.abs(b-wk)<Math.abs(a-wk)?b:a);
+  const d=data[closest];
+  const trim=wk<=13?'First (weeks 1–13)':wk<=26?'Second (weeks 14–26)':'Third (weeks 27–40)';
+  const pct=Math.min(100,Math.round(wk/40*100));
+  $('R').innerHTML=`<div class="rbox"><div class="rbox-top">
+    <span class="r-ico">🤰</span>
+    <div class="r-lbl">You are in</div>
+    <div class="r-val" style="color:var(--lavender)">Week ${wk}</div>
+    <div class="r-det">${trim} Trimester · ${40-wk} weeks to go</div>
+    <div class="week-bar"><div class="wb-track"><div class="wb-fill" style="width:${pct}%"></div></div><div class="wb-labels"><span>Week 1</span><span>Week ${wk}</span><span>Week 40</span></div></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:.8rem">
+      <div style="background:var(--lav-light);padding:.8rem;border-radius:10px"><div style="font-size:.6rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em">Baby size</div><div style="font-family:var(--fd);font-size:1.1rem;font-weight:600;color:var(--lavender);margin-top:.15rem">🫐 ${d.size}</div></div>
+      <div style="background:var(--rose-light);padding:.8rem;border-radius:10px"><div style="font-size:.6rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em">Development</div><div style="font-size:.78rem;color:var(--rose);margin-top:.15rem;line-height:1.4">${d.dev}</div></div>
+    </div>
+    <div style="background:var(--gold-light);border-radius:10px;padding:.8rem;margin-top:.6rem;font-size:.8rem;color:var(--gold);line-height:1.5"><strong>This week:</strong> ${d.exp}</div>
+  </div><div class="rbox-tip">Every pregnancy is unique. Use this as a guide, but always follow your OB or midwife's advice for your specific situation.</div></div>`;
+}
+
+function cBudget(){
+  const mult=+$('bloc').value,cc=$('bcc').value,feed=$('bfeed').value,style=+$('bstyle').value;
+  const childcare={daycare:15000,nanny:35000,family:0}[cc];
+  const formula={breast:0,formula:2400,mixed:1200}[feed];
+  const base={
+    childcare:childcare,
+    formula,
+    diapers:Math.round(800*style),
+    gear_nursery:Math.round(2500*style),
+    clothing:Math.round(600*style),
+    healthcare:Math.round(800*mult),
+    misc:Math.round(600*style),
+  };
+  const total=Object.values(base).reduce((a,b)=>a+b,0);
+  const monthly=Math.round(total/12);
+  const maxV=Math.max(...Object.values(base));
+  const cats=[['🏠 Childcare',base.childcare],['🍼 Formula/feeding',base.formula],['🧷 Diapers',base.diapers],['🛏️ Gear & nursery',base.gear_nursery],['👗 Clothing',base.clothing],['🏥 Healthcare',base.healthcare],['✨ Misc / miscellaneous',base.misc]];
+  const bars=cats.filter(([,v])=>v>0).map(([l,v])=>`<div class="bcat"><div class="bcat-top"><span class="bcat-label">${l}</span><span class="bcat-val">${fmtD(v)}</span></div><div class="bcat-bar"><div class="bcat-fill" style="width:${Math.round(v/maxV*100)}%;background:var(--rose)"></div></div></div>`).join('');
+  $('R').innerHTML=`<div class="rbox"><div class="rbox-top">
+    <span class="r-ico">💰</span>
+    <div class="r-lbl">Year One Baby Budget</div>
+    <div class="r-val" style="color:var(--gold)">${fmtD(total)}</div>
+    <div class="r-det">${fmtD(monthly)}/month average · Not including lost income during leave</div>
+    <div style="margin-top:1rem">${bars}</div>
+  </div><div class="rbox-tip">The biggest variable is childcare — it alone can exceed $15,000–35,000/year. Research your state's child tax credits and dependent care FSA (save up to $5,000 pre-tax).</div></div>`;
+}
+
+function cNames(){
+  const gender=$('ngender').value,style=$('nstyle').value,letter=$('nletter').value;
+  const names={
+    girl:{
+      classic:['Eleanor — "bright, shining one"','Charlotte — "free woman"','Katherine — "pure"','Margaret — "pearl"','Elizabeth — "pledged to God"','Victoria — "victory"','Cecelia — "blind to own beauty"','Josephine — "He will add"'],
+      modern:['Aria — "air, song"','Luna — "moon"','Isla — "island"','Nova — "new"','Chloe — "blooming"','Zoe — "life"','Harper — "harp player"','Riley — "courageous"'],
+      nature:['Violet — "purple flower"','Lily — "pure, passion"','Aurora — "dawn"','Willow — "graceful"','Ivy — "faithfulness"','Rose — "flower of love"','Sage — "wise"','Flora — "flower"'],
+      short:['Mia — "mine, beloved"','Eva — "life"','Ava — "bird-like"','Noa — "movement"','Lea — "weary, meadow"','Ivy — "faithfulness"','Ada — "noble"','Gia — "God is gracious"'],
+      unique:['Seraphina — "fiery, ardent"','Isolde — "ice ruler"','Thessaly — "Greek region"','Calliope — "beautiful voice"','Vesper — "evening star"','Saoirse — "freedom"','Elara — "moon of Jupiter"','Zinnia — "flower"'],
+    },
+    boy:{
+      classic:['William — "resolute protector"','James — "supplanter"','Theodore — "gift of God"','Henry — "ruler of the home"','Arthur — "bear, noble"','Edmund — "fortunate protector"','Charles — "free man"','George — "farmer"'],
+      modern:['Liam — "strong-willed warrior"','Noah — "rest, comfort"','Aiden — "little fire"','Mason — "stone worker"','Logan — "little hollow"','Lucas — "light"','Owen — "young warrior"','Finn — "fair"'],
+      nature:['River — "flowing water"','Forrest — "forest dweller"','Jasper — "bringer of treasure"','Ash — "ash tree"','Reed — "red-haired"','Stone — "dweller by the stones"','Flint — "hard stone"','Glen — "valley"'],
+      short:['Leo — "lion"','Eli — "ascended"','Max — "greatest"','Kai — "sea"','Lev — "heart"','Ren — "lotus"','Ace — "unity"','Beau — "handsome"'],
+      unique:['Caelum — "heaven, sky"','Evander — "good man"','Theron — "hunter"','Zephyr — "west wind"','Leander — "lion man"','Oberon — "noble bear"','Caspian — "from the Caspian Sea"','Oisín — "little deer"'],
+    },
+    neutral:{
+      classic:['Avery — "ruler of elves"','Morgan — "sea-born"','Quinn — "counsel"','Riley — "courageous"','Jordan — "to flow down"','Cameron — "crooked nose"','Skyler — "scholar"','Sidney — "wide meadow"'],
+      modern:['River — "flowing water"','Sage — "wise"','Quinn — "counsel"','Finley — "fair warrior"','Rowan — "little red one"','Blake — "fair-haired"','Ember — "spark"','Phoenix — "dark red"'],
+      nature:['River — "flowing water"','Sage — "wisdom"','Wren — "small bird"','Robin — "bright fame"','Ash — "ash tree"','Storm — "tempest"','Cloud — "cloud"','Bay — "berry"'],
+      short:['Kai — "sea"','Sky — "the sky"','Ren — "lotus"','Lee — "meadow"','Jay — "jaybird"','Alex — "defender"','Sam — "told by God"','Rey — "king/queen"'],
+      unique:['Zephyr — "west wind"','Indigo — "deep blue-purple"','Soleil — "sun"','Orion — "hunter"','Vesper — "evening"','Lyric — "words of a song"','Seren — "star"','Calix — "very handsome"'],
+    },
+  };
+  let pool=(names[gender]||names.girl)[style]||names.girl.classic;
+  if(letter)pool=pool.filter(n=>n.startsWith(letter));
+  if(!pool.length)pool=(names[gender]||names.girl)[style];
+  const picks=pool.sort(()=>Math.random()-.5).slice(0,8);
+  const grid=picks.map(n=>{const[name,meaning]=n.split(' — ');return`<div class="name-card"><div class="nc-name">${name}</div><div class="nc-meaning">${meaning||''}</div></div>`;}).join('');
+  $('R').innerHTML=`<div class="rbox"><div class="rbox-top"><span class="r-ico">✨</span><div class="r-lbl">${style} ${gender} names</div><div class="name-grid">${grid}</div></div><div class="rbox-tip">Hover over a name to highlight it. Say it out loud with your last name — rhythm and flow matter as much as meaning.</div></div>`;
+}
+
+function cFeed(){
+  const age=$('fage').value,type=$('ftype').value,wake=$('fwake').value||'07:00';
+  const [wh,wm]=wake.split(':').map(Number);
+  const schedules={
+    newborn:{intervals:2,feeds:['Every 2–3 hours around the clock','8–12 feedings per 24 hours','15–20 min each breast / 1.5–3 oz per bottle'],note:'Newborns cannot self-regulate sleep and hunger. Follow hunger cues, not the clock.'},
+    '1mo':{intervals:2.5,feeds:['Every 2.5–3 hours','7–9 feedings per day','2–4 oz per bottle / 10–20 min nursing'],note:'Some babies start sleeping 4-hour stretches at night.'},
+    '3mo':{intervals:3,feeds:['Every 3–4 hours','5–7 feedings per day','4–6 oz per bottle / 15–20 min nursing'],note:'Night feedings reducing. Some babies sleep 5–6 hour stretches.'},
+    '6mo':{intervals:4,feeds:['Every 4 hours','4–5 milk feeds + 1–2 solid meals','6–8 oz per bottle','Solids: 1–2 tbsp purées twice daily'],note:'Introduce single-ingredient purées. Rice cereal, sweet potato, banana.'},
+    '9mo':{intervals:4,feeds:['3–4 milk feeds per day','3 solid meals + 1–2 snacks','7–8 oz per bottle','Soft finger foods okay now'],note:'Sippy cup introduction. Offer water with meals.'},
+    '12mo':{intervals:5,feeds:['2–3 milk feeds (transitioning to cow\'s milk)','3 meals + 2 snacks','Whole milk, not formula','Family foods with soft textures'],note:'Wean off bottle by 18 months. Cup only for milk and water.'},
+  };
+  const s=schedules[age]||schedules['3mo'];
+  const numFeeds=Math.round(16/s.intervals);
+  let feedTimes=[];
+  let t=wh*60+wm;
+  for(let i=0;i<Math.min(numFeeds,8);i++){
+    const h=Math.floor(t/60)%24,m=t%60;
+    const period=h>=12?'PM':'AM',h12=h%12||12;
+    feedTimes.push(`${h12}:${String(m).padStart(2,'0')} ${period}`);
+    t+=s.intervals*60;
+  }
+  const rows=feedTimes.map((time,i)=>`<div class="feed-row"><span class="feed-time">${time}</span><span class="feed-label">${s.feeds[i%s.feeds.length]}</span><span class="feed-icon">${type==='breast'?'🤱':type==='bottle'?'🍼':'🥣'}</span></div>`).join('');
+  $('R').innerHTML=`<div class="rbox"><div class="rbox-top"><span class="r-ico">🍼</span><div class="r-lbl">Sample Feed Schedule</div><div class="feed-grid">${rows}${feedTimes.length>=8?`<div style="text-align:center;font-size:.75rem;color:var(--muted);padding:.4rem">+ continues through the night</div>`:''}</div></div><div class="rbox-tip">${s.note}</div></div>`;
+}
+
+function cGrowth(){
+  const sex=$('gsex').value,age=+$('gage').value,wt=+$('gwt').value||0,ht=+$('ght').value||0;
+  // WHO median weights/heights by age and sex (simplified)
+  const medians={
+    boy:{0:[7.5,19.7],1:[9.9,21.6],2:[11.5,22.8],3:[13.0,24.0],4:[14.3,25.2],5:[15.5,26.2],6:[16.7,27.1],9:[19.6,28.9],12:[22.0,30.1],15:[24.1,31.2],18:[26.1,32.2],24:[28.7,33.9]},
+    girl:{0:[7.1,19.4],1:[9.2,21.0],2:[10.8,22.1],3:[12.2,23.4],4:[13.4,24.4],5:[14.5,25.3],6:[15.5,26.0],9:[18.4,27.8],12:[20.8,29.0],15:[22.9,30.2],18:[24.9,31.4],24:[27.1,33.2]},
+  };
+  const [medWtLbs,medHtIn]=medians[sex][age]||medians[sex][6];
+  const wtPct=Math.min(99,Math.max(1,Math.round(50+(wt-medWtLbs)/medWtLbs*50*2)));
+  const htPct=Math.min(99,Math.max(1,Math.round(50+(ht-medHtIn)/medHtIn*50*2)));
+  const desc=p=>p>=85?'Above average ✓':p>=50?'Average — healthy ✓':p>=15?'Below average — monitor':' Low — discuss with pediatrician';
+  $('R').innerHTML=`<div class="rbox"><div class="rbox-top">
+    <span class="r-ico">📏</span>
+    <div class="r-lbl">Growth Percentile</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:.4rem">
+      <div style="text-align:center">
+        <div class="gg-num" style="font-size:2.5rem">${wtPct}<span style="font-size:1rem;color:var(--muted)">th</span></div>
+        <div class="gg-label">Weight</div>
+        <div class="gg-bar"><div class="gg-ptr" style="left:${wtPct}%"></div></div>
+        <div style="font-size:.75rem;color:var(--sage)">${desc(wtPct)}</div>
+      </div>
+      <div style="text-align:center">
+        <div class="gg-num" style="font-size:2.5rem">${htPct}<span style="font-size:1rem;color:var(--muted)">th</span></div>
+        <div class="gg-label">Height</div>
+        <div class="gg-bar"><div class="gg-ptr" style="left:${htPct}%"></div></div>
+        <div style="font-size:.75rem;color:var(--sage)">${desc(htPct)}</div>
+      </div>
+    </div>
+    <div style="font-size:.78rem;color:var(--muted);margin-top:.8rem;line-height:1.5">Reference medians — ${age===0?'birth':age<12?age+' months':age/12+' years'} ${sex}: ${medWtLbs} lbs / ${medHtIn}" (WHO 2006)</div>
+  </div><div class="rbox-tip">Percentiles show where your baby falls among other babies the same age. Any percentile 5th–95th is considered normal. Consistent growth along a curve matters more than the number itself.</div></div>`;
+}
+
+function cMaternity(){
+  const sal=+$('msal').value||65000,weeks=+$('mweeks').value||12,paid=+$('mpaid').value||6,pfl=+$('mpfl').value||0,pflPct=+$('mpflpct').value||0;
+  const weekly=sal/52;
+  const paidIncome=paid*weekly;
+  const pflIncome=pfl*weekly*pflPct;
+  const unpaidWeeks=Math.max(0,weeks-paid-pfl);
+  const incomeGap=unpaidWeeks*weekly;
+  const totalIncome=paidIncome+pflIncome;
+  const savingsNeeded=Math.round(incomeGap);
+  $('R').innerHTML=`<div class="rbox"><div class="rbox-top">
+    <span class="r-ico">💼</span>
+    <div class="r-lbl">Maternity Leave Summary</div>
+    <div class="r-val" style="color:var(--gold)">${fmtD(Math.round(totalIncome))}</div>
+    <div class="r-det">Paid income during leave · ${weeks} weeks total</div>
+    <table style="width:100%;font-size:.82rem;margin-top:1rem;border-collapse:collapse">
+      <tr><td style="padding:.35rem 0;color:var(--muted)">Employer paid (${paid}wks)</td><td style="text-align:right;font-weight:600;color:var(--sage)">${fmtD(Math.round(paidIncome))}</td></tr>
+      ${pfl>0?`<tr><td style="padding:.35rem 0;color:var(--muted)">State PFL (${pfl}wks × ${(pflPct*100).toFixed(0)}%)</td><td style="text-align:right;font-weight:600;color:var(--sage)">${fmtD(Math.round(pflIncome))}</td></tr>`:''}
+      <tr style="border-top:1px solid var(--border)"><td style="padding:.5rem 0;font-weight:600">Unpaid gap (${unpaidWeeks}wks)</td><td style="text-align:right;font-weight:700;color:var(--rose)">${fmtD(savingsNeeded)}</td></tr>
+    </table>
+    <div style="background:${savingsNeeded>0?'var(--rose-light)':'var(--sage-light)'};border-radius:8px;padding:.8rem;margin-top:.8rem;font-size:.82rem;color:${savingsNeeded>0?'var(--rose)':'var(--sage)'}">
+      ${savingsNeeded>0?`Save <strong>${fmtD(savingsNeeded)}</strong> before your leave to bridge the income gap.`:'✓ Your leave is fully paid — no savings gap!'}
+    </div>
+  </div><div class="rbox-tip">Check if your state offers Paid Family Leave (CA, NY, NJ, WA, MA, CT, OR, CO, DE). FMLA provides 12 weeks of job protection but is unpaid at the federal level.</div></div>`;
+}
+
+function cSleep(){
+  const age=$('slage').value,wake=$('slwake').value||'07:00';
+  const [wh]=wake.split(':').map(Number);
+  const data={
+    newborn:{total:'16–18h',naps:'4–5 naps, 30min–2h each',night:'No schedule — feed on demand',schedule:[['7:00','Wake & feed'],['8:00','Nap 1 (1–2h)'],['10:00','Wake & feed'],['11:00','Nap 2 (1–2h)'],['1:00','Wake & feed'],['2:30','Nap 3 (45min)'],['4:00','Feed'],['5:00','Nap 4 (45min)'],['7:00','Feed + bedtime routine'],['7:30','Bedtime']]},
+    '2mo':{total:'14–16h',naps:'3–4 naps',night:'One 4–5h stretch possible',schedule:[['7:00','Wake & feed'],['9:00','Nap 1 (1.5h)'],['10:30','Wake & feed'],['1:00','Nap 2 (1.5h)'],['2:30','Wake & feed'],['4:00','Nap 3 (45min)'],['5:00','Feed'],['6:30','Bath + feed'],['7:00','Bedtime']]},
+    '4mo':{total:'14–15h',naps:'3 naps',night:'May sleep 6–8h stretch',schedule:[['7:00','Wake & feed'],['9:30','Nap 1 (1.5h)'],['12:00','Wake & feed'],['1:30','Nap 2 (1.5h)'],['3:30','Wake & feed'],['5:00','Catnap (30min)'],['6:30','Bath & feed'],['7:00','Bedtime']]},
+    '6mo':{total:'13–14h',naps:'2 naps',night:'6–8h straight common',schedule:[['7:00','Wake & feed'],['9:30','Nap 1 (1–1.5h)'],['11:00','Wake + solids'],['2:30','Nap 2 (1–1.5h)'],['4:00','Wake & feed'],['5:30','Dinner solids + milk'],['6:30','Bath'],['7:00','Bedtime']]},
+    '9mo':{total:'13–14h',naps:'2 naps',night:'10–11h night sleep',schedule:[['7:00','Wake & milk'],['9:30','Nap 1 (1–1.5h)'],['12:00','Lunch + milk'],['2:30','Nap 2 (1h)'],['5:30','Dinner + milk'],['6:30','Bath'],['7:00','Bedtime']]},
+    '12mo':{total:'12–14h',naps:'1–2 naps',night:'10–11h',schedule:[['7:00','Wake & milk'],['9:30','Optional short nap'],['12:00','Lunch + milk'],['1:00','Main nap (1.5–2h)'],['5:30','Dinner'],['6:30','Bath + milk'],['7:00','Bedtime']]},
+    '18mo':{total:'12–14h',naps:'1 nap',night:'11–12h',schedule:[['7:00','Wake'],['12:30','Lunch'],['1:00','Nap (1.5–2h)'],['3:00','Wake + snack'],['5:30','Dinner'],['6:30','Bath + milk'],['7:00','Bedtime']]},
+    '3yr':{total:'10–13h',naps:'May or may not nap',night:'10–12h',schedule:[['7:00','Wake + breakfast'],['12:00','Lunch'],['1:00','Rest time / nap'],['3:00','Snack'],['5:30','Dinner'],['7:00','Bath'],['7:30','Bedtime routine'],['8:00','Lights out']]},
+  };
+  const s=data[age]||data['4mo'];
+  const rows=s.schedule.map(([t,l])=>`<div class="feed-row"><span class="feed-time" style="color:var(--lavender)">${t}</span><span class="feed-label">${l}</span><span class="feed-icon">😴</span></div>`).join('');
+  $('R').innerHTML=`<div class="rbox"><div class="rbox-top">
+    <span class="r-ico">😴</span>
+    <div class="r-lbl">Recommended Sleep</div>
+    <div class="r-val" style="color:var(--lavender)">${s.total}</div>
+    <div class="r-det">${s.naps} · ${s.night}</div>
+    <div class="feed-grid" style="margin-top:1rem">${rows}</div>
+  </div><div class="rbox-tip">Consistency is the key — same schedule every day helps set your baby's internal clock. A dark, cool, quiet room makes a huge difference. White noise machines help newborns sleep longer.</div></div>`;
+}
+
+// Kick counter state
+let kickCount=0,kickStart=null;
+function countKick(){
+  if(!kickStart)kickStart=new Date();
+  kickCount++;
+  const el=$('KICK_COUNT');if(el)el.textContent=kickCount;
+  const mins=Math.round((new Date()-kickStart)/60000);
+  const tel=$('KICK_TIME');if(tel)tel.textContent=`${mins} minute${mins!==1?'s':''} elapsed`;
+  const tip=$('KICK_TIP');
+  if(tip&&kickCount>=10){tip.innerHTML='✅ <strong>10 kicks reached</strong> in '+mins+' minutes. That\'s great! Your baby is active and healthy. Note the time and share with your doctor at your next visit.';}
+  if(tel&&kickCount>=10){tel.style.color='var(--sage)';tel.style.fontWeight='600';}
+}
+function resetKicks(){kickCount=0;kickStart=null;const e=$('KICK_COUNT');if(e)e.textContent='0';const t=$('KICK_TIME');if(t){t.textContent='Timer not started';t.style.color='';t.style.fontWeight='';}const tip=$('KICK_TIP');if(tip)tip.innerHTML='💕 Count 10 kicks. If it takes more than 2 hours to feel 10 movements, contact your healthcare provider.';}
+function saveKicks(){if(!kickCount)return;const mins=Math.round((new Date()-kickStart)/60000);const r=$('R');if(r)r.innerHTML=`<div style="background:var(--sage-light);border-radius:10px;padding:1rem;margin-top:.8rem;font-size:.85rem;color:var(--sage)"><strong>Session saved ✓</strong><br>${kickCount} kicks in ${mins} minutes · ${new Date().toLocaleString()}</div>`;}
+
+function cDiaper(){
+  const age=$('dage').value,brand=$('dbrand').value,feed=$('dfeed').value,fbrand=$('dfbrand').value;
+  const diapersPDay={newborn:10,s3:8,'6mo':6,'12mo':6,'2yr':5}[age]||6;
+  const diaperCost={budget:.22,mid:.33,premium:.50}[brand];
+  const monthlyDiapers=Math.round(diapersPDay*30*diaperCost);
+  const formulaCost={breast:0,formula:{store:120,mid:180,premium:300}[fbrand],mixed:{store:60,mid:90,premium:150}[fbrand]};
+  const monthlyFormula=formulaCost[feed]||0;
+  const total=monthlyDiapers+monthlyFormula;
+  const annual=total*12;
+  $('R').innerHTML=`<div class="rbox"><div class="rbox-top">
+    <span class="r-ico">🧷</span>
+    <div class="r-lbl">Monthly Cost</div>
+    <div class="r-val" style="color:var(--sage)">${fmtD(total)}<span class="unit">/mo</span></div>
+    <div class="r-det">${fmtD(annual)}/year · Diapers + formula</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:.8rem">
+      <div style="background:var(--gold-light);padding:.8rem;border-radius:8px;text-align:center"><div style="font-size:.6rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em">🧷 Diapers</div><div style="font-family:var(--fd);font-size:1.2rem;font-weight:700;color:var(--gold)">${fmtD(monthlyDiapers)}/mo</div><div style="font-size:.7rem;color:var(--muted)">${diapersPDay}/day × 30</div></div>
+      <div style="background:var(--lav-light);padding:.8rem;border-radius:8px;text-align:center"><div style="font-size:.6rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em">🍼 Formula</div><div style="font-family:var(--fd);font-size:1.2rem;font-weight:700;color:var(--lavender)">${fmtD(monthlyFormula)}/mo</div><div style="font-size:.7rem;color:var(--muted)">${feed==='breast'?'Breastfeeding 🤱':brand+' brand'}</div></div>
+    </div>
+  </div><div class="rbox-tip">Save on diapers: buy in bulk at Costco/Sam's Club, subscribe at Amazon for 15% off, and size up earlier than you think — bigger sizes = fewer diapers per day.</div></div>`;
+}
+</script>
+</body>
+</html>
